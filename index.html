@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookWise | Discover Your Next Read</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="A premium book recommendation engine powered by Google Books API.">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="glass-header">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 19.5V4.5C4 4.5 9 3.5 12 3.5C15 3.5 20 4.5 20 4.5V19.5" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" />
+                    <path d="M12 3.5V19.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <path d="M4 19.5C4 19.5 9 18.5 12 18.5C15 18.5 20 19.5 20 19.5" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>BookWise</span>
+            </div>
+            <nav>
+                <button id="nav-home" class="active">Discover</button>
+                <button id="nav-favorites">Favorites</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Hero Search Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Find Your Next <span class="gradient-text">Adventure</span></h1>
+                    <p>Explore millions of books and get personalized recommendations.</p>
+
+                    <div class="search-bar">
+                        <input type="text" id="search-input" placeholder="Search by title, author, or genre..."
+                            autocomplete="off">
+                        <button id="search-btn" aria-label="Search">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="content-section">
+                <div class="section-header">
+                    <h2 id="section-title">Trending Now</h2>
+                    <div class="view-options">
+                        <!-- Future: List/Grid toggle -->
+                    </div>
+                </div>
+
+                <div id="book-grid" class="book-grid">
+                    <!-- Loading State (Template) -->
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                    <div class="shimmer-card"></div>
+                </div>
+
+                <div id="empty-state" class="empty-state hidden">
+                    <p>No books found. Try a different search term.</p>
+                </div>
+            </section>
+        </main>
+
+        <!-- Book Details Modal -->
+        <div id="book-modal" class="modal-overlay">
+            <div class="modal-content glass-panel">
+                <button class="close-btn">&times;</button>
+                <div id="modal-body" class="modal-body">
+                    <!-- Dynamic Content -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
